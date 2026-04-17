@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Shop Product",
+      "description": "Product listed in the shop.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "imageUrl", "createdAt"]
+    },
+    "Review": {
+      "title": "Customer Review",
+      "description": "Customer feedback on the shop.",
+      "type": "object",
+      "properties": {
+        "userName": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userName", "rating", "createdAt"]
+    },
+    "ShopSettings": {
+        "title": "Shop Settings",
+        "description": "Configuration for the shop (name, map, etc).",
+        "type": "object",
+        "properties": {
+            "shopName": { "type": "string" },
+            "shopDescription": { "type": "string" },
+            "heroImageUrl": { "type": "string" },
+            "mapEmbedUrl": { "type": "string" },
+            "adminPassword": { "type": "string" }
+        }
+    }
+  },
+  "firestore": {
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "List of shop products"
+    },
+    "reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "User reviews"
+    },
+    "settings/general": {
+      "schema": "ShopSettings",
+      "description": "Global shop configuration"
+    }
+  }
+}
